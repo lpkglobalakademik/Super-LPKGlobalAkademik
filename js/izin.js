@@ -49,6 +49,13 @@ function showIzinMsg(text, isError = false) {
 }
 
 // Atur default tanggal = hari ini, min = hari ini, max = hari ini + 7 hari
+// Helper tambah menit ke objek Date lalu kembalikan HH:MM
+function getTimePlusMinutes(dateObj, minutesToAdd) {
+  const d = new Date(dateObj.getTime() + minutesToAdd * 60000);
+  return getLocalTimeStr(d);
+}
+
+// Atur default tanggal = hari ini & default jam = real-time (jam keluar = sekarang, kembali = +1 jam)
 function setupIzinDateTimeLimits() {
   const elTgl = document.getElementById("izin-tgl");
   const elKeluar = document.getElementById("izin-jam-keluar");
@@ -68,9 +75,10 @@ function setupIzinDateTimeLimits() {
     elTgl.value = todayStr;
   }
 
-  // Sesuaikan batas jam keluar (anti-backtime jika tanggal = hari ini)
-  const applyTimeMin = () => {
-    const nowTime = getLocalTimeStr(new Date());
+  // Hitung jam default real-time yang tetap berada di rentang 04:30 - 21:00
+  const applyTimeMinAndDefault = (forceDefault = false) => {
+    const current = new Date();
+    const nowTime = getLocalTimeStr(current);
     const minKeluar =
       elTgl.value === todayStr && nowTime > JAM_MIN ? nowTime : JAM_MIN;
 
@@ -78,10 +86,24 @@ function setupIzinDateTimeLimits() {
     elKeluar.max = JAM_MAX;
     elKembali.min = minKeluar;
     elKembali.max = JAM_MAX;
+
+    if (forceDefault || !elKeluar.value) {
+      let defaultKeluar = nowTime;
+      if (defaultKeluar < JAM_MIN) defaultKeluar = JAM_MIN;
+      if (defaultKeluar > JAM_MAX) defaultKeluar = JAM_MAX;
+      elKeluar.value = defaultKeluar;
+    }
+
+    if (forceDefault || !elKembali.value) {
+      let defaultKembali = getTimePlusMinutes(current, 60);
+      if (defaultKembali < elKeluar.value) defaultKembali = elKeluar.value;
+      if (defaultKembali > JAM_MAX) defaultKembali = JAM_MAX;
+      elKembali.value = defaultKembali;
+    }
   };
 
-  applyTimeMin();
-  elTgl.onchange = applyTimeMin;
+  applyTimeMinAndDefault(true);
+  elTgl.onchange = () => applyTimeMinAndDefault(false);
 }
 
 // Jalankan pembersihan izin basi (> 24 jam) + muat data
