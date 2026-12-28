@@ -324,6 +324,159 @@
           </form>
         </div>
       </main>
+      <!-- ========== PANEL 3: IZIN KELUAR ASRAMA ========== -->
+      <main id="panel-izin" class="hidden p-5 space-y-5 flex-1 overflow-y-auto">
+        <!-- Form Pengajuan (Hanya Muncul untuk Siswa) -->
+        <div id="izin-form-card" class="hidden fm-card rounded-xl p-6 max-w-4xl mx-auto">
+          <h3 class="text-base font-extrabold text-white mb-1">Ajukan Izin Keluar Asrama</h3>
+          <p class="text-[11px] text-slate-400 mb-4">Isi form ini sebelum meninggalkan area asrama. Status persetujuan akan tampil di tabel bawah.</p>
+          <div id="izin-msg" class="hidden text-xs px-3 py-2 rounded-lg mb-3"></div>
+          <form id="form-izin-asrama" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Tanggal Keluar</label>
+              <input id="izin-tgl" type="date" required class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Jam Keluar</label>
+              <input id="izin-jam-keluar" type="time" required class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Rencana Kembali</label>
+              <input id="izin-jam-kembali" type="time" required class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-gold-400 font-semibold mb-1">Keperluan / Alasan Izin</label>
+              <input id="izin-alasan" type="text" required placeholder="Contoh: Beli perlengkapan pribadi / kontrol kesehatan" class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div class="md:col-span-3 flex justify-end">
+              <button type="submit" class="gold-gradient text-navy-950 font-bold px-6 py-2 rounded-lg uppercase tracking-wider hover:brightness-110 transition">
+                Kirim Pengajuan Izin
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Daftar & Approval Izin -->
+        <div class="fm-card rounded-xl overflow-hidden max-w-5xl mx-auto">
+          <div class="px-4 py-3 border-b border-navy-800 flex items-center justify-between bg-navy-900/60">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400">Daftar Izin Keluar Asrama</h4>
+            <button onclick="loadIzinData()" class="text-[11px] text-gold-400 hover:underline">Refresh</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-navy-950/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-navy-800">
+                  <th class="px-4 py-3">Tanggal</th>
+                  <th class="px-4 py-3">Siswa</th>
+                  <th class="px-4 py-3">Waktu</th>
+                  <th class="px-4 py-3">Keperluan</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="izin-table-body" class="divide-y divide-navy-800/70">
+                <tr><td colspan="6" class="p-6 text-center text-slate-400">Memuat data izin...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ========== PANEL 4: UBAH PASSWORD (SEMUA ROLE) ========== -->
+      <main id="panel-password" class="hidden p-5 space-y-5 flex-1 overflow-y-auto">
+        <div class="fm-card rounded-xl p-6 max-w-md mx-auto">
+          <h3 class="text-base font-extrabold text-white mb-1">Ubah Password Akun</h3>
+          <p class="text-[11px] text-slate-400 mb-4">Pastikan Anda mengingat password baru setelah diubah.</p>
+          <div id="pwd-msg" class="hidden text-xs px-3 py-2 rounded-lg mb-3"></div>
+          <form id="form-ubah-password" class="space-y-4 text-xs">
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Password Lama</label>
+              <input id="pwd-lama" type="password" required placeholder="Masukkan password saat ini" class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Password Baru</label>
+              <input id="pwd-baru" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-gold-400 font-semibold mb-1">Ulangi Password Baru</label>
+              <input id="pwd-konfirmasi" type="password" required minlength="6" placeholder="Ketik ulang password baru" class="w-full px-3 py-2 bg-navy-950 border border-navy-700 rounded-lg text-white focus:border-gold-500 focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full gold-gradient text-navy-950 font-bold py-2.5 rounded-lg uppercase tracking-wider hover:brightness-110 transition">
+              Simpan Password Baru
+            </button>
+          </form>
+        </div>
+      </main>
+
+      <!-- ========== PANEL 5: RAPORT PERKEMBANGAN SISWA ========== -->
+      <main id="panel-raport" class="hidden p-5 space-y-4 flex-1 overflow-y-auto">
+        <div class="no-print fm-card rounded-xl p-4 max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-gold-400 font-semibold">Pilih Siswa:</span>
+            <select id="raport-select-siswa" onchange="renderRaport(this.value)" class="bg-navy-950 border border-navy-700 text-white rounded-lg px-3 py-1.5 focus:border-gold-500 focus:outline-none"></select>
+          </div>
+          <button onclick="window.print()" class="gold-gradient text-navy-950 font-bold text-xs px-5 py-2 rounded-lg uppercase tracking-wider hover:brightness-110 transition">
+            Cetak / Simpan PDF
+          </button>
+        </div>
+
+        <div id="raport-sheet" class="bg-white text-slate-900 rounded-xl shadow-2xl max-w-4xl mx-auto p-8 border border-slate-200 space-y-5">
+          <div class="flex items-center gap-4 border-b-2 border-[#05162F] pb-4">
+            <div class="w-16 h-16 rounded-lg bg-[#05162F] text-[#F5C451] flex items-center justify-center font-extrabold text-xl shrink-0">LPK</div>
+            <div class="flex-1 text-center">
+              <h2 class="text-xl font-extrabold text-[#05162F] tracking-wide">LPK GLOBAL AKADEMIK</h2>
+              <p class="text-[11px] text-slate-600 leading-snug mt-0.5">
+                GARDEN CITY 2, Jalan Kenari No.3 No.1, RT.01/RW.02, Cipagalo, Kec. Bojongsoang,<br />
+                Kabupaten Bandung, Jawa Barat 40287
+              </p>
+            </div>
+            <div class="w-16 shrink-0"></div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 bg-[#05162F] text-[#F5C451] text-xs font-bold uppercase tracking-wider rounded">Laporan Perkembangan Siswa</span>
+            <span id="rpt-tanggal-cetak" class="text-xs text-slate-600 font-medium">Bandung, —</span>
+          </div>
+
+          <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <img id="rpt-foto" src="https://placehold.co/96x120/05162F/F5C451?text=FOTO" class="w-20 h-24 object-cover rounded border border-slate-300 bg-white shrink-0" />
+            <div class="grid grid-cols-2 gap-x-8 gap-y-1.5 text-xs flex-1">
+              <div><span class="text-slate-500">NIS:</span> <strong id="rpt-nis" class="font-mono">—</strong></div>
+              <div><span class="text-slate-500">Kelas:</span> <strong id="rpt-kelas">—</strong></div>
+              <div><span class="text-slate-500">Nama Siswa:</span> <strong id="rpt-nama" class="uppercase">—</strong></div>
+              <div><span class="text-slate-500">Jenis Kelamin:</span> <strong id="rpt-jk">—</strong></div>
+              <div class="col-span-2"><span class="text-slate-500">Asal / Alamat:</span> <strong id="rpt-alamat">—</strong></div>
+            </div>
+          </div>
+
+          <div class="border border-slate-200 rounded-lg p-3">
+            <h4 class="text-center text-[11px] font-bold uppercase text-[#05162F] mb-2">Grafik Perkembangan Siswa (Kotoba, Irodori 1 &amp; Irodori 2)</h4>
+            <div class="h-48 w-full"><canvas id="raportChart"></canvas></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2 items-end">
+            <div class="md:col-span-8 border border-slate-200 rounded-lg overflow-hidden text-xs">
+              <div class="bg-red-700 text-white text-[11px] font-bold uppercase px-3 py-1">Catatan Pelanggaran</div>
+              <table class="w-full text-left">
+                <thead class="bg-slate-50 text-[10px] uppercase text-slate-500 border-b border-slate-200">
+                  <tr><th class="px-3 py-1">Tanggal</th><th class="px-3 py-1">Jenis Masalah</th><th class="px-3 py-1">Keterangan</th></tr>
+                </thead>
+                <tbody id="rpt-pelanggaran-body" class="divide-y divide-slate-100">
+                  <tr><td colspan="3" class="px-3 py-2 text-center text-slate-400">Nihil — Disiplin Baik</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="md:col-span-4 text-center text-xs space-y-1">
+              <p class="text-slate-600">Mengetahui,</p>
+              <p class="font-bold text-[#05162F]">Kepala LPK Global Akademik</p>
+              <div class="h-16 flex items-center justify-center">
+                <span class="text-[10px] italic text-slate-400 border border-dashed border-slate-300 px-3 py-2 rounded">[ Ruang TTD Digital / QR ]</span>
+              </div>
+              <p class="font-bold underline text-[#05162F]">Elyas Abidin</p>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   </div>
 
