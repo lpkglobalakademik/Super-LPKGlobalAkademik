@@ -1,0 +1,15 @@
+body { background-color: #040D1D; color: #E2E8F0; }
+.fm-card { background: linear-gradient(180deg, rgba(14,40,77,0.88) 0%, rgba(10,30,59,0.96) 100%); border: 1px solid rgba(217,160,38,0.18); }
+.fm-card-hover:hover { border-color: rgba(245,196,81,0.45); background: rgba(22,58,107,0.7); }
+.gold-gradient { background: linear-gradient(135deg, #F5C451 0%, #D9A026 50%, #B88318 100%); }
+.gold-text { background: linear-gradient(135deg, #FFE082 0%, #D9A026 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #040D1D; }
+::-webkit-scrollbar-thumb { background: #163A6B; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #D9A026; }
+
+@media print {
+  body { background: #ffffff !important; color: #0f172a !important; }
+  aside, header, .no-print { display: none !important; }
+  #raport-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+}
