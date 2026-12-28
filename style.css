@@ -13,3 +13,21 @@ body { background-color: #040D1D; color: #E2E8F0; }
   aside, header, .no-print { display: none !important; }
   #raport-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
 }
+
+/* Ubah ikon kalender & jam menjadi putih agar jelas di tema gelap */
+input[type="date"],
+input[type="time"] {
+  color-scheme: dark;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
