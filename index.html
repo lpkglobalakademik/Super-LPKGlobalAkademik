@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM-LPK Global Akademik — Tactical Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              950: '#040D1D',
+              900: '#06152B',
+              850: '#0A1E3B',
+              800: '#0E284D',
+              700: '#163A6B',
+            },
+            gold: {
+              400: '#F5C451',
+              500: '#D9A026',
+              600: '#B88318',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #040D1D; color: #E2E8F0; }
+    .fm-card { background: linear-gradient(180deg, rgba(14,40,77,0.85) 0%, rgba(10,30,59,0.95) 100%); border: 1px solid rgba(217,160,38,0.18); }
+    .fm-card-hover:hover { border-color: rgba(245,196,81,0.5); background: rgba(22,58,107,0.7); }
+    .gold-gradient { background: linear-gradient(135deg, #F5C451 0%, #D9A026 50%, #B88318 100%); }
+    .gold-text { background: linear-gradient(135deg, #FFE082 0%, #D9A026 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #040D1D; }
+    ::-webkit-scrollbar-thumb { background: #163A6B; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D9A026; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <!-- Ornamen Latar Belakang -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+
+    <div class="fm-card rounded-2xl p-8 w-full max-w-md shadow-2xl relative z-10 border-t-2 border-t-gold-500">
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-navy-950 border border-gold-500/40 shadow-lg mb-3">
+          <svg class="w-9 h-9 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L1 9l11 6 9-4.91V17M5 13.18v4L12 21l7-3.82v-4" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight gold-text">LPK GLOBAL AKADEMIK</h1>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-slate-400 mt-1">Tactical Management & Data Hub</p>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-950/70 border border-red-500/50 text-red-200 text-xs p-3 rounded-lg mb-4"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Username</label>
+          <input id="username" type="text" required placeholder="Masukkan username (mis: kepala_lpk)"
+            class="w-full px-3.5 py-2.5 bg-navy-950 border border-navy-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold mb-1.5">Password</label>
+          <input id="password" type="password" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 bg-navy-950 border border-navy-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-500 focus:ring-1 focus:ring-gold-500" />
+        </div>
+        <button type="submit"
+          class="w-full gold-gradient text-navy-950 font-bold py-2.5 rounded-lg text-sm uppercase tracking-wider shadow-lg hover:brightness-110 transition">
+          Masuk ke Command Center
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-navy-700/70 text-[11px] text-slate-400 space-y-1.5">
+        <p class="font-semibold text-gold-400 uppercase tracking-wider">Akun Uji Coba (Password: 123456):</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          <span class="bg-navy-950 px-2 py-1 rounded border border-navy-800">kepala_lpk</span>
+          <span class="bg-navy-950 px-2 py-1 rounded border border-navy-800">admin_lpk</span>
+          <span class="bg-navy-950 px-2 py-1 rounded border border-navy-800">guru_bahasa</span>
+          <span class="bg-navy-950 px-2 py-1 rounded border border-navy-800">siswa01</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD UTAMA (FM STYLE) ==================== -->
+  <div id="dashboard-view" class="hidden min-h-screen flex">
+
+    <!-- SIDEBAR NAVIGASI KIRI -->
+    <aside class="w-60 bg-navy-900 border-r border-gold-500/20 flex flex-col justify-between shrink-0 hidden md:flex">
+      <div>
+        <div class="p-5 border-b border-navy-800">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-navy-950 border border-gold-500/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L1 9l11 6 9-4.91V17M5 13.18v4L12 21l7-3.82v-4" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold tracking-wide gold-text leading-tight">LPK GLOBAL</h2>
+              <p class="text-[10px] tracking-[0.18em] text-slate-400 uppercase">Akademik Hub</p>
+            </div>
+          </div>
+        </div>
+
+        <nav id="sidebar-nav" class="p-3 space-y-1 text-sm"></nav>
+      </div>
+
+      <div class="p-4 border-t border-navy-800 bg-navy-950/60">
+        <p id="sidebar-user-name" class="text-xs font-bold text-white truncate"></p>
+        <p id="sidebar-user-role" class="text-[10px] uppercase tracking-wider text-gold-400 mb-3"></p>
+        <button onclick="logout()" class="w-full text-xs py-2 rounded-lg bg-navy-800 hover:bg-red-900/60 border border-navy-700 hover:border-red-500/50 text-slate-200 transition">
+          Keluar Sistem
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN KANAN -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-14 bg-navy-900/90 backdrop-blur border-b border-gold-500/20 px-5 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <h3 id="page-title" class="text-sm font-bold uppercase tracking-wider text-white">Overview • Squad & Analytics</h3>
+          <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-gold-500/15 text-gold-400 border border-gold-500/30">KKM 75</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="filter-peminatan" onchange="applyFilters()"
+            class="bg-navy-950 border border-navy-700 text-xs text-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:border-gold-500">
+            <option value="">Semua Peminatan</option>
+          </select>
+          <select id="filter-tag" onchange="applyFilters()"
+            class="bg-navy-950 border border-navy-700 text-xs text-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:border-gold-500">
+            <option value="">Semua Status</option>
+            <option value="berprestasi">🟢 Berprestasi</option>
+            <option value="aman">🔵 Aman / Kompeten</option>
+            <option value="perhatian">🟡 Perlu Perhatian</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Workspace Utama -->
+      <main class="p-5 space-y-5 flex-1 overflow-y-auto">
+        <!-- KPI CARDS (Ala Top Strip Football Manager) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="fm-card rounded-xl p-4 border-l-2 border-l-gold-500">
+            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total Siswa Aktif</p>
+            <div class="flex items-end justify-between mt-1">
+              <span id="kpi-total" class="text-2xl font-extrabold text-white">0</span>
+              <span class="text-[10px] text-gold-400 bg-gold-500/10 px-1.5 py-0.5 rounded">Live DB</span>
+            </div>
+          </div>
+          <div class="fm-card rounded-xl p-4 border-l-2 border-l-emerald-400">
+            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Berprestasi (≥85)</p>
+            <div class="flex items-end justify-between mt-1">
+              <span id="kpi-berprestasi" class="text-2xl font-extrabold text-emerald-400">0</span>
+              <span class="text-[10px] text-emerald-300">Siap Match</span>
+            </div>
+          </div>
+          <div class="fm-card rounded-xl p-4 border-l-2 border-l-amber-400">
+            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Perlu Perhatian</p>
+            <div class="flex items-end justify-between mt-1">
+              <span id="kpi-perhatian" class="text-2xl font-extrabold text-amber-400">0</span>
+              <span class="text-[10px] text-amber-300">&lt; KKM / SP</span>
+            </div>
+          </div>
+          <div class="fm-card rounded-xl p-4 border-l-2 border-l-sky-400">
+            <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total Buku Kurikulum</p>
+            <div class="flex items-end justify-between mt-1">
+              <span id="kpi-buku" class="text-2xl font-extrabold text-sky-400">0</span>
+              <span class="text-[10px] text-sky-300">1 Hari / Bab</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SPLIT VIEW: KIRI SQUAD TABLE, KANAN PLAYER PROFILE & RADAR CHART -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- TABEL DATA SISWA (Ala FM Squad View) -->
+          <div class="xl:col-span-8 fm-card rounded-xl overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b border-navy-800 flex items-center justify-between bg-navy-900/60">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-gold-400">Daftar Siswa & Status Kompetensi</h4>
+              <span id="table-count" class="text-[11px] text-slate-400">0 siswa ditampilkan</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="bg-navy-950/80 text-slate-400 uppercase text-[10px] tracking-wider border-b border-navy-800">
+                    <th class="px-4 py-3">NIS</th>
+                    <th class="px-4 py-3">Nama Siswa</th>
+                    <th class="px-4 py-3">Peminatan</th>
+                    <th class="px-4 py-3">Batch</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Penanda</th>
+                  </tr>
+                </thead>
+                <tbody id="siswa-table-body" class="divide-y divide-navy-800/70">
+                  <tr><td colspan="6" class="p-6 text-center text-slate-400">Memuat data dari Supabase...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL PROFIL & RADAR (Ala FM Player Profile) -->
+          <div class="xl:col-span-4 fm-card rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between border-b border-navy-800 pb-3 mb-4">
+                <div>
+                  <span id="detail-badge" class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-navy-800 text-gold-400 border border-gold-500/30 mb-1.5">Pilih Siswa</span>
+                  <h4 id="detail-nama" class="text-lg font-extrabold text-white leading-tight">—</h4>
+                  <p id="detail-meta" class="text-xs text-slate-400 mt-0.5">Klik salah satu baris tabel untuk melihat analisis.</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] uppercase text-slate-400">Rating</p>
+                  <p id="detail-rating" class="text-2xl font-black text-gold-400">—</p>
+                </div>
+              </div>
+
+              <!-- Chart Radar Kompetensi -->
+              <div class="h-56 w-full flex items-center justify-center bg-navy-950/60 rounded-xl p-2 border border-navy-800">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-navy-800 text-center">
+              <div class="bg-navy-950/80 rounded-lg p-2 border border-navy-800">
+                <p class="text-[10px] text-slate-400">KKM</p>
+                <p class="text-sm font-bold text-white">75</p>
+              </div>
+              <div class="bg-navy-950/80 rounded-lg p-2 border border-navy-800">
+                <p class="text-[10px] text-slate-400">Poin SP</p>
+                <p id="detail-poin" class="text-sm font-bold text-emerald-400">0</p>
+              </div>
+              <div class="bg-navy-950/80 rounded-lg p-2 border border-navy-800">
+                <p class="text-[10px] text-slate-400">Izin</p>
+                <p class="text-sm font-bold text-sky-400">Aktif</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // === KONFIGURASI SUPABASE ===
+    const SUPABASE_URL = 'https://hykkfwapbekbeikzvebg.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_yL9jpXyW-3Vkp6YErE1PYw_ziQwju0l';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let allSiswa = [];
+    let radarChartInstance = null;
+
+    const MENU_BY_ROLE = {
+      kepala: ['Overview Eksekutif', 'Analitik Peminatan', 'Approval SP & Izin', 'Track Record Alumni'],
+      admin: ['Data Master Siswa', 'Master Buku & Bab', 'Izin Keluar Asrama', 'Pelanggaran & Alumni'],
+      guru: ['Overview Kelas', 'Input Nilai Harian (Bab)', 'Rekap Mingguan/Bulanan', 'Pelanggaran Kelas'],
+      siswa: ['Profil & Progres Bab', 'Riwayat Nilai & Ujian', 'Ajukan Izin Asrama', 'Status Alumni']
+    };
+
+    const TAG_BADGE = {
+      berprestasi: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40',
+      aman: 'bg-sky-500/15 text-sky-300 border border-sky-500/40',
+      perhatian: 'bg-amber-500/15 text-amber-300 border border-amber-500/40'
+    };
+
+    // === LOGIN ===
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+
+      const { data, error } = await db
+        .from('users')
+        .select('*')
+        .eq('username', username)
+        .eq('password_hash', password)
+        .eq('status_aktif', true)
+        .maybeSingle();
+
+      if (error) {
+        errBox.textContent = 'Gagal koneksi database: ' + error.message;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!data) {
+        errBox.textContent = 'Username atau password salah.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      enterDashboard(data);
+    });
+
+    async function enterDashboard(user) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+
+      document.getElementById('sidebar-user-name').textContent = user.nama_lengkap;
+      document.getElementById('sidebar-user-role').textContent = `Role: ${user.role}`;
+
+      // Render Menu Sidebar
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = (MENU_BY_ROLE[user.role] || []).map((label, idx) => `
+        <button class="w-full text-left px-3 py-2.5 rounded-lg font-medium transition flex items-center gap-2.5 ${idx === 0 ? 'bg-gold-500/15 text-gold-400 border border-gold-500/30' : 'text-slate-300 hover:bg-navy-800 hover:text-white'}">
+          <span class="w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-gold-400' : 'bg-navy-700'}"></span>
+          ${label}
+        </button>`).join('');
+
+      await loadDashboardData();
+    }
+
+    async function loadDashboardData() {
+      // Muat Peminatan untuk Dropdown Filter
+      const { data: peminatan } = await db.from('peminatan_bidang').select('*').order('nama_bidang');
+      const filterSelect = document.getElementById('filter-peminatan');
+      filterSelect.innerHTML = '<option value="">Semua Peminatan</option>' +
+        (peminatan || []).map(p => `<option value="${p.nama_bidang}">${p.nama_bidang}</option>`).join('');
+
+      // Muat Jumlah Buku
+      const { count: bukuCount } = await db.from('master_buku').select('*', { count: 'exact', head: true });
+      document.getElementById('kpi-buku').textContent = bukuCount || 0;
+
+      // Muat Data Siswa
+      const { data: siswa, error } = await db
+        .from('profil_siswa')
+        .select('id_siswa, nis, nama_lengkap, batch, status_siswa, tag_otomatis, peminatan_bidang(nama_bidang)');
+
+      if (error) {
+        document.getElementById('siswa-table-body').innerHTML =
+          `<tr><td colspan="6" class="p-4 text-center text-red-400">Error: ${error.message}</td></tr>`;
+        return;
+      }
+
+      allSiswa = siswa || [];
+      updateKPI(allSiswa);
+      renderTable(allSiswa);
+      initRadarChart([80, 82, 85, 88, 90]);
+      if (allSiswa.length > 0) selectSiswa(allSiswa[0]);
+    }
+
+    function updateKPI(list) {
+      document.getElementById('kpi-total').textContent = list.length;
+      document.getElementById('kpi-berprestasi').textContent = list.filter(s => s.tag_otomatis === 'berprestasi').length;
+      document.getElementById('kpi-perhatian').textContent = list.filter(s => s.tag_otomatis === 'perhatian').length;
+    }
+
+    function applyFilters() {
+      const pem = document.getElementById('filter-peminatan').value;
+      const tag = document.getElementById('filter-tag').value;
+      const filtered = allSiswa.filter(s => {
+        const bidang = s.peminatan_bidang ? s.peminatan_bidang.nama_bidang : '';
+        return (!pem || bidang === pem) && (!tag || s.tag_otomatis === tag);
+      });
+      renderTable(filtered);
+    }
+
+    function renderTable(list) {
+      document.getElementById('table-count').textContent = `${list.length} siswa ditampilkan`;
+      const tbody = document.getElementById('siswa-table-body');
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Tidak ada siswa yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((s) => {
+        const bidang = s.peminatan_bidang ? s.peminatan_bidang.nama_bidang : '-';
+        return `
+        <tr onclick='selectSiswa(${JSON.stringify(s)})' class="fm-card-hover cursor-pointer transition">
+          <td class="px-4 py-3 font-mono text-[11px] text-slate-400">${s.nis}</td>
+          <td class="px-4 py-3 font-semibold text-white">${s.nama_lengkap}</td>
+          <td class="px-4 py-3 text-slate-300">${bidang}</td>
+          <td class="px-4 py-3 text-slate-300">${s.batch}</td>
+          <td class="px-4 py-3 capitalize text-slate-300">${s.status_siswa}</td>
+          <td class="px-4 py-3 text-right">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${TAG_BADGE[s.tag_otomatis] || 'bg-navy-800 text-slate-300'}">
+              ${s.tag_otomatis}
+            </span>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function selectSiswa(s) {
+      const bidang = s.peminatan_bidang ? s.peminatan_bidang.nama_bidang : 'Umum';
+      document.getElementById('detail-badge').textContent = bidang;
+      document.getElementById('detail-nama').textContent = s.nama_lengkap;
+      document.getElementById('detail-meta').textContent = `${s.nis} • ${s.batch} • Status: ${s.status_siswa.toUpperCase()}`;
+
+      // Dummy visual rating sementara sebelum data nilai harian terisi
+      const mockScore = s.tag_otomatis === 'berprestasi' ? [90, 88, 92, 95, 96] :
+                        s.tag_otomatis === 'perhatian' ? [68, 72, 65, 74, 78] :
+                        [80, 78, 82, 85, 88];
+      const avg = (mockScore.reduce((a, b) => a + b, 0) / mockScore.length).toFixed(1);
+      document.getElementById('detail-rating').textContent = avg;
+      initRadarChart(mockScore);
+    }
+
+    function initRadarChart(values) {
+      const ctx = document.getElementById('radarChart').getContext('2d');
+      if (radarChartInstance) radarChartInstance.destroy();
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['Bahasa', 'Skill Teknis', 'Ujian', 'Attitude', 'Kehadiran'],
+          datasets: [{
+            label: 'Profil Kompetensi',
+            data: values,
+            backgroundColor: 'rgba(217, 160, 38, 0.25)',
+            borderColor: '#F5C451',
+            borderWidth: 2,
+            pointBackgroundColor: '#F5C451',
+            pointBorderColor: '#040D1D'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: 'rgba(255,255,255,0.08)' },
+              angleLines: { color: 'rgba(255,255,255,0.08)' },
+              pointLabels: { color: '#CBD5E1', font: { size: 10, weight: 'bold' } }
+            }
+          }
+        }
+      });
+    }
+
+    function logout() {
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      document.getElementById('login-form').reset();
+    }
+  </script>
+</body>
+</html>
