@@ -449,8 +449,86 @@
             </div>
           </div>
 
+          <!-- KEHADIRAN & RATA-RATA UTAMA -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-[#05162F] text-white text-[11px] font-bold uppercase px-3 py-1.5 flex justify-between">
+                <span>Kehadiran</span>
+                <span id="rpt-persen-hadir" class="text-[#F5C451]">100%</span>
+              </div>
+              <div class="grid grid-cols-4 text-center divide-x divide-slate-200 py-2.5 text-xs">
+                <div><p class="text-[10px] text-slate-500">Sakit</p><p id="rpt-sakit" class="font-bold text-sm">0</p></div>
+                <div><p class="text-[10px] text-slate-500">Izin</p><p id="rpt-izin" class="font-bold text-sm">0</p></div>
+                <div><p class="text-[10px] text-slate-500">Absen</p><p id="rpt-absen" class="font-bold text-sm">0</p></div>
+                <div><p class="text-[10px] text-slate-500">Hadir</p><p id="rpt-hadir" class="font-bold text-sm text-emerald-700">0</p></div>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-[#05162F] text-white text-[11px] font-bold uppercase px-3 py-1.5">
+                Nilai Dasar &amp; Rata-Rata
+              </div>
+              <div class="grid grid-cols-4 text-center divide-x divide-slate-200 py-2.5 text-xs">
+                <div><p class="text-[10px] text-slate-500">Hira/Kata</p><p id="rpt-kana" class="font-bold text-sm">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Kotoba</p><p id="rpt-avg-kotoba" class="font-bold text-sm text-blue-700">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Irodori 1</p><p id="rpt-avg-iro1" class="font-bold text-sm text-emerald-700">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Irodori 2</p><p id="rpt-avg-iro2" class="font-bold text-sm text-pink-700">—</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RINGKASAN NILAI UJIAN (UTS, UAS, IRODORI 1 & 2) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-slate-100 font-bold text-[#05162F] uppercase text-[11px] px-3 py-1.5 border-b border-slate-200">
+                Ujian Tengah Semester (UTS)
+              </div>
+              <table class="w-full">
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="px-3 py-1.5">Tata Bahasa</td><td id="rpt-uts-tb" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Tertulis</td><td id="rpt-uts-tulis" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Kanji</td><td id="rpt-uts-kanji" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Pemahaman Menyimak</td><td id="rpt-uts-dengar" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Percakapan Lisan</td><td id="rpt-uts-lisan" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-slate-100 font-bold text-[#05162F] uppercase text-[11px] px-3 py-1.5 border-b border-slate-200">
+                Ujian Akhir Semester (UAS)
+              </div>
+              <table class="w-full">
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="px-3 py-1.5">Kosakata Tulisan (/40)</td><td id="rpt-uas-kosa" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Tata Bahasa &amp; Membaca (/80)</td><td id="rpt-uas-tb" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr><td class="px-3 py-1.5">Pemahaman Menyimak (/60)</td><td id="rpt-uas-dengar" class="px-3 py-1.5 text-right font-bold">—</td></tr>
+                  <tr class="bg-slate-50"><td class="px-3 py-1.5 font-bold">Total Nilai (/180)</td><td id="rpt-uas-total" class="px-3 py-1.5 text-right font-extrabold text-[#05162F]">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-slate-100 font-bold text-[#05162F] uppercase text-[11px] px-3 py-1.5 border-b border-slate-200">Irodori 1</div>
+              <div class="grid grid-cols-3 text-center divide-x divide-slate-200 py-2">
+                <div><p class="text-[10px] text-slate-500">Tes Irodori</p><p id="rpt-iro1-tes" class="font-bold">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Kanji</p><p id="rpt-iro1-kanji" class="font-bold">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Percakapan</p><p id="rpt-iro1-lisan" class="font-bold">—</p></div>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="bg-slate-100 font-bold text-[#05162F] uppercase text-[11px] px-3 py-1.5 border-b border-slate-200">Irodori 2</div>
+              <div class="grid grid-cols-3 text-center divide-x divide-slate-200 py-2">
+                <div><p class="text-[10px] text-slate-500">Tes Irodori</p><p id="rpt-iro2-tes" class="font-bold">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Kanji</p><p id="rpt-iro2-kanji" class="font-bold">—</p></div>
+                <div><p class="text-[10px] text-slate-500">Percakapan</p><p id="rpt-iro2-lisan" class="font-bold">—</p></div>
+              </div>
+            </div>
+          </div>
+
           <div class="border border-slate-200 rounded-lg p-3">
-            <h4 class="text-center text-[11px] font-bold uppercase text-[#05162F] mb-2">Grafik Perkembangan Siswa (Kotoba, Irodori 1 &amp; Irodori 2)</h4>
+                       <h4 class="text-center text-[11px] font-bold uppercase text-[#05162F] mb-2">Grafik Perkembangan Siswa (Kotoba, Irodori 1 &amp; Irodori 2)</h4>
             <div class="h-48 w-full"><canvas id="raportChart"></canvas></div>
           </div>
 
